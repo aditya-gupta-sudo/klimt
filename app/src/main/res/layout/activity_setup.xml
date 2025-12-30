@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="24dp"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E0E10">
+
+    <TextView
+        android:id="@+id/setupTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Initial Setup"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="24dp"/>
+
+    <EditText
+        android:id="@+id/normalPass"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Create Normal Password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:background="#222225"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#9A9A9A"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/stealthPass"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Create Stealth Password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:background="#222225"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#9A9A9A"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/saveBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save Passwords"
+        android:background="#2C2C2E"
+        android:textColor="#FFFFFF"
+        android:padding="12dp"/>
+</LinearLayout>

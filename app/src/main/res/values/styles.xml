@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ========================= -->
+    <!-- APP THEME (REQUIRED) -->
+    <!-- ========================= -->
+    <style name="Theme.SwitchAppByAI" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+    <!-- ========================= -->
+    <!-- LOGIN KEYPAD STYLES -->
+    <!-- ========================= -->
+    <style name="LoginKey">
+        <item name="android:layout_width">65dp</item>
+        <item name="android:layout_height">65dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:background">@drawable/rounded_key_bg</item>
+        <item name="android:layout_margin">12dp</item>
+    </style>
+
+    <style name="LoginKeySmall">
+        <item name="android:layout_width">65dp</item>
+        <item name="android:layout_height">65dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:background">@drawable/rounded_key_bg</item>
+        <item name="android:layout_margin">12dp</item>
+    </style>
+
+</resources>

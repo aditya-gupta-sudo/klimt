@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Switch
+            android:id="@+id/togglePanicFlip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enable Panic Flip"
+            android:textSize="18sp"/>
+
+        <TextView
+            android:layout_marginTop="16dp"
+            android:text="Panic Action"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/actionRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/action_personal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Switch to Personal Mode (stealth → personal)"/>
+
+            <RadioButton
+                android:id="@+id/action_screenoff"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Turn screen OFF (requires Device Admin)"/>
+
+            <RadioButton
+                android:id="@+id/action_none"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Do nothing (disable)"/>
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/activateDeviceAdminBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Activate Device Admin"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:layout_marginTop="20dp"
+            android:text="Shake Sensitivity"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <SeekBar
+            android:id="@+id/sensitivitySeek"
+            android:max="10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:layout_marginTop="20dp"
+            android:text="Face-Down Duration (ms)"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <SeekBar
+            android:id="@+id/durationSeek"
+            android:max="2000"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/saveBtn"
+            android:text="Save Settings"
+            android:layout_marginTop="30dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+</ScrollView>

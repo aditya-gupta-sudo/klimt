@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.switchappbyai">
+
+    <!-- ===================== -->
+    <!-- REQUIRED PERMISSIONS -->
+    <!-- ===================== -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+
+    <application
+        android:name=".AppLockManager"
+        android:allowBackup="true"
+        android:label="SwitchAPPbyAI"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.SwitchAPPbyAI">
+        android:lockTaskMode="if_whitelisted">
+
+        <!-- ================================================= -->
+        <!-- REAL LAUNCHER ENTRY (HOME + LAUNCHER) -->
+        <!-- ================================================= -->
+        <activity
+            android:name=".LauncherActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:clearTaskOnLaunch="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- REQUIRED FOR ANDROID SYSTEM -->
+                <category android:name="android.intent.category.HOME" />
+
+                <!-- REQUIRED FOR ANDROID STUDIO RUN -->
+                <category android:name="android.intent.category.LAUNCHER" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- ================================================= -->
+        <!-- GATEWAY / LOGIN (NOT A HOME ACTIVITY) -->
+        <!-- ================================================= -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true" />
+
+        <!-- ================================================= -->
+        <!-- MAIN UI (NORMAL / STEALTH) -->
+        <!-- ================================================= -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="true" />
+
+        <!-- ===================== -->
+        <!-- SETTINGS / SUPPORT -->
+        <!-- ===================== -->
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".SettingsPanicActivity" android:exported="false" />
+        <activity android:name=".ManageHiddenActivity" android:exported="false" />
+        <activity android:name=".SetupActivity" android:exported="false" />
+        <activity android:name=".DemoAppActivity" android:exported="false" />
+
+        <!-- ===================== -->
+        <!-- PANIC FLIP SERVICE -->
+        <!-- ===================== -->
+        <service
+            android:name=".PanicFlipService"
+            android:exported="false" />
+
+        <!-- ===================== -->
+        <!-- DEVICE ADMIN RECEIVER -->
+        <!-- ===================== -->
+        <receiver
+            android:name=".LockAdminReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
+

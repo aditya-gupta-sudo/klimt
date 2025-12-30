@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootFrame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- ================= TOP BAR ================= -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#00000000"
+        android:layout_gravity="top"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:id="@+id/modeName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PERSONAL"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:letterSpacing="0.15" />
+    </LinearLayout>
+
+    <!-- APP GRID (SHIFTED DOWN – SAFE) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/normalPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="96dp"/>
+    <!-- NORMAL MODE: VIEWPAGER -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/normalPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="96dp"
+        android:visibility="gone"/>
+
+    <!-- STEALTH MODE: GRID -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/appGrid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="96dp"
+        android:padding="12dp"
+        android:visibility="gone"/>
+
+
+
+    <!-- STEALTH EXIT BUTTON -->
+    <ImageView
+        android:id="@+id/stealthMenuBtn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="52dp"
+        android:layout_marginEnd="12dp"
+        android:src="@drawable/ic_switch_black"
+        android:tint="#FFFFFF"
+        android:padding="8dp"
+        android:visibility="gone"/>
+
+    <!-- CONFIRM SIDEBAR -->
+    <FrameLayout
+        android:id="@+id/confirmSidebar"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:translationX="280dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/confirm_panel_bg">
+
+            <TextView
+                android:id="@+id/confirmTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Confirm exit"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#111111"/>
+
+            <TextView
+                android:id="@+id/confirmDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Are you sure you want to exit STEALTH MODE?"
+                android:layout_marginTop="12dp"
+                android:textSize="14sp"
+                android:textColor="#333333"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+            <Button
+                android:id="@+id/confirmSwitchBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Confirm"
+                android:backgroundTint="#1E88E5"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"/>
+
+            <Button
+                android:id="@+id/cancelSwitchBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Cancel"
+                android:backgroundTint="#E0E0E0"
+                android:textColor="#111111"/>
+
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/contentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="56dp">
+
+        <!-- Your existing normalPager, appGrid, fragments, etc. go here -->
+
+    </FrameLayout>
+
+</FrameLayout>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/normalPassInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="New normal password"
+        android:inputType="numberPassword"/>
+
+    <EditText
+        android:id="@+id/stealthPassInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:hint="New stealth password"
+        android:inputType="numberPassword"/>
+
+    <Button
+        android:id="@+id/saveBtn"
+        android:text="Save"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/panicSettingsBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Panic Flip Settings"/>
+
+
+    <View android:layout_width="match_parent" android:layout_height="12dp"/>
+
+    <Button
+        android:id="@+id/manageHiddenBtn"
+        android:text="Manage Hidden Apps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
